@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>AI Face Attendance System</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🎥 AI Face Attendance System</h1>
+
+<form method="POST"
+enctype="multipart/form-data">
+
+<input type="file"
+name="image"
+required>
+
+<button type="submit">
+Upload Image
+</button>
+
+</form>
+
+{% if result %}
+
+<div class="result">
+
+<h2>Detected: {{ result }}</h2>
+
+</div>
+
+{% endif %}
+
+<div class="attendance-box">
+
+<h2>Attendance Records</h2>
+
+{% for a in attendance %}
+
+<div class="card">
+
+<h3>{{ a.name }}</h3>
+
+<p>{{ a.time }}</p>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+</body>
+</html>
